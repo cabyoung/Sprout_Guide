@@ -1,0 +1,23 @@
+[project]
+name = "sprout-voice"
+version = "0.1.0"
+description = "Streaming wake word -> STT -> LLM -> TTS pipeline for the Sprout robot"
+requires-python = ">=3.10"
+dependencies = [
+    "sherpa-onnx>=1.12.40,<2",
+    "sentencepiece",
+    "sounddevice",
+    "numpy",
+    "openai>=1.0",
+    "anthropic>=2.19",
+]
+
+[project.scripts]
+sprout-voice = "sprout_voice.main:main"
+
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["sprout_voice"]
